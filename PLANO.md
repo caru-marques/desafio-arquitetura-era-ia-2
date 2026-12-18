@@ -212,10 +212,10 @@ Para cada incidente, criar `docs/incidents/INC-0N.md` com: **comando exato de re
 - [x] Saída do gate lista cada item reprovado com **motivo** e **estado na baseline**
 - [x] A baseline **não é regenerada na `main`**; item acrescentado à suíte depois da tag (sem estado na baseline) é tratado como **novo** e precisa passar
 - [x] Criar workflow em `.github/workflows/` que sobe o ambiente e roda o gate em **todo push e pull request**
-- [ ] Abrir um PR que **desfaz uma correção de propósito** (ex.: reverter a correção do INC-01) e conferir a reprovação
-- [ ] Guardar no README:
-  - [ ] link de uma execução do workflow que **passou** na `main`
-  - [ ] link de uma execução que **falhou** pela correção desfeita de propósito
+- [x] Abrir um PR que **desfaz uma correção de propósito** (ex.: reverter a correção do INC-01) e conferir a reprovação
+- [x] Guardar no README:
+  - [x] link de uma execução do workflow que **passou** na `main`
+  - [x] link de uma execução que **falhou** pela correção desfeita de propósito
 
 ---
 

@@ -84,10 +84,10 @@ Regras do gate (código de saída `≠ 0` reprova):
 
 A baseline **não é regenerada na `main`**: um item acrescentado à suíte depois da tag não tem estado na baseline e é tratado como **novo** (precisa passar). A saída lista cada item reprovado com o **motivo** e o **estado na baseline**; o relatório da execução fica em `evals/report.json`. No CI, `.github/workflows/gate.yml` sobe o ambiente e roda o gate em todo push e pull request.
 
-Execuções de referência (preenchidas após o primeiro push):
+Execuções de referência:
 
-- aprovada na `main`: *(link do GitHub Actions — a preencher)*
-- reprovada por uma correção desfeita de propósito (ex.: reverter o INC-01): *(link do GitHub Actions — a preencher)*
+- aprovada na `main`: https://github.com/caru-marques/desafio-arquitetura-era-ia-2/actions/runs/50342639793
+- reprovada por uma correção desfeita de propósito (reverter o INC-01): https://github.com/caru-marques/desafio-arquitetura-era-ia-2/actions/runs/50348557548
 
 ## Contexto
 
