@@ -1,0 +1,49 @@
+PLANO.md
+  s_507438f634b78f::t_df05b472e32be2 178-186
+  s_507438f634b78f::t_2f2ed0f7ef2397 197-201
+  s_507438f634b78f::t_23ac9a7e4721d0 190-193
+app/assistant/prompt.py
+  s_507438f634b78f::t_920607556c189a 68-71
+app/assistant/main.py
+  s_507438f634b78f::t_d464c306add143 70
+  s_507438f634b78f::t_9404a143a91310 87-95
+  s_507438f634b78f::t_1c53bd2c133625 101-105
+  s_507438f634b78f::t_e64dc5b3ea0305 133-138
+  s_507438f634b78f::t_5f963eab79a1ef 149-151
+  s_507438f634b78f::t_338d83f43fbca9 7
+  s_507438f634b78f::t_522ef5ce88ca55 64
+app/assistant/guardrail.py
+  s_507438f634b78f::t_5b6f25702c394d 1-36
+docs/incidents/INC-05.md
+  s_507438f634b78f::t_743da5453b4e64 136
+app/assistant/knowledge.py
+  s_507438f634b78f::t_9a3650e279210e 81-88
+docs/adr/0004-defesa-contra-conteudo-hostil.md
+  s_507438f634b78f::t_104bbe3cfb1b7f 1-55
+app/assistant/cache.py
+  s_507438f634b78f::t_6eaba0ebe7d2d4 31-34,38-48
+  s_507438f634b78f::t_f923340974199e 1,15-18,21,24,28,51,55-56,63,65-69
+  s_507438f634b78f::t_e772db81e395fb 49-50
+app/assistant/db.py
+  s_507438f634b78f::t_a99017bf389271 68-69
+  s_507438f634b78f::t_5798b5ab7f3308 33
+  s_507438f634b78f::t_542c9a179c8a10 55
+  s_507438f634b78f::t_701028ca3478c5 49-54,56-57
+  s_507438f634b78f::t_e3b16858ef7b68 41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "50ac1dc5c875cb6cd2f45477f588d4982dfe3aa2",
+  "prompts": {},
+  "sessions": {
+    "s_507438f634b78f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d565c433-34c3-4a22-8215-1fdb881d413b",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
