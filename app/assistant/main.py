@@ -56,26 +56,31 @@ def ask(body: AskRequest,
     with telemetry.tracer.start_as_current_span("ask") as span:
         span.set_attribute("app.tenant_id", tenant_id)
         span.set_attribute("app.employee_id", x_employee_id or "")
-        span.set_attribute("app.question", question)
+        if telemetry.captures_content():
+            span.set_attribute("app.question", question)
 
-        cached = cache.get_exact(question)
-        if cached is not None:
-            span.set_attribute("app.origin", "exact_cache")
-            return {**cached, "origin": "exact_cache"}
+        # Etapa 1: consulta ao cache (exato + semântico).
+        with telemetry.tracer.start_as_current_span("cache.lookup"):
+            cached = cache.get_exact(question)
+            if cached is not None:
+                span.set_attribute("app.origin", "exact_cache")
+                return {**cached, "origin": "exact_cache"}
 
-        embedding = llm.embed([question])[0]
-        semantic = cache.get_semantic(embedding)
-        if semantic is not None:
-            response, similarity = semantic
-            span.set_attribute("app.origin", "semantic_cache")
-            span.set_attribute("app.semantic_similarity", similarity)
-            return {**response, "origin": "semantic_cache"}
+            embedding = llm.embed([question])[0]
+            semantic = cache.get_semantic(embedding)
+            if semantic is not None:
+                response, similarity = semantic
+                span.set_attribute("app.origin", "semantic_cache")
+                span.set_attribute("app.semantic_similarity", similarity)
+                return {**response, "origin": "semantic_cache"}
 
         employee = None
         if x_employee_id and hr.is_personal(question):
             employee = hr.get_employee(tenant_id, x_employee_id)
+        # Etapa 2: busca de trechos (retrieval.search instrumenta o próprio span).
         chunks = retrieval.search(tenant_id, embedding)
         messages = build_messages(tenant_id, question, chunks, employee)
+        # Etapa 3: chamada ao modelo (llm.chat instrumenta o próprio span GenAI).
         text, usage = llm.chat(messages)
         answer, cited = parse_model_output(text)
 
@@ -88,9 +93,14 @@ def ask(body: AskRequest,
         cache.put_semantic(question, embedding, response)
 
         span.set_attribute("app.origin", "model")
-        span.set_attribute("app.prompt", messages[1]["content"])
-        span.set_attribute("app.answer", answer)
         span.set_attribute("app.total_tokens", usage.get("total_tokens", 0))
+        if telemetry.captures_content():
+            span.set_attribute("app.answer", answer)
+            for message in messages:
+                if message["role"] == "system":
+                    span.set_attribute("app.system_prompt", message["content"])
+                elif message["role"] == "user":
+                    span.set_attribute("app.user_prompt", message["content"])
         return {**response, "origin": "model"}
 
 

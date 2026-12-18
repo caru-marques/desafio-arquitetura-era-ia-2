@@ -19,3 +19,16 @@ def setup() -> None:
 
 
 tracer = trace.get_tracer("assistant")
+
+
+def captures_content() -> bool:
+    """Política de captura de conteúdo do trace, decidida numa configuração só (APP_ENV).
+
+    Em `production` nenhum conteúdo (pergunta, mensagens enviadas ao modelo,
+    resposta) vai para o trace. Em `development` as mensagens (system e user) são
+    capturadas para o suporte investigar — a pergunta e a resposta também podem ir.
+
+    A redação de CPF e salários fica no Collector (otel/otel-collector-config.yaml)
+    e vale em qualquer ambiente, independentemente desta decisão.
+    """
+    return config.APP_ENV == "development"

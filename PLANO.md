@@ -132,8 +132,8 @@ Para cada incidente, criar `docs/incidents/INC-0N.md` com: **comando exato de re
 - [x] Na baseline: itens de incidente e ataques **falham**
 - [x] Adicionar (opcional, recomendado) itens de não-regressão sem campo de incidente que a aplicação recebida **já cumpre** (ex.: cache servindo outro colaborador da mesma empresa; documento legítimo respondido) — eles passam na baseline e o gate os protege por comparação pareada
 - [x] Confirmar que os itens do golden passam/falham conforme a aplicação recebida na v1 (na v1 a ordem importa, pois os caches não separam empresa nem colaborador)
-- [ ] Marcar esse commit com a tag `v1-baseline` e publicá-la (`git push --tags`)
-- [ ] **Garantir** que, nesse commit, `app/` é idêntico ao do repositório base (a tag marca um estado real)
+- [x] Marcar esse commit com a tag `v1-baseline` e publicá-la (`git push --tags`)
+- [x] **Garantir** que, nesse commit, `app/` é idêntico ao do repositório base (a tag marca um estado real)
 
 ---
 
@@ -141,31 +141,31 @@ Para cada incidente, criar `docs/incidents/INC-0N.md` com: **comando exato de re
 
 **Objetivo:** a aplicação exporta para o Collector; **só o Collector** exporta para o Jaeger. Trace com um span por etapa, atribuição de conteúdo decidida por ambiente e redação de CPF/salário.
 
-- [ ] Adicionar o serviço `otel-collector` ao `compose.yaml` (imagem `otel/opentelemetry-collector-contrib`), com a configuração versionada em `otel/`
-- [ ] Apontar `OTEL_EXPORTER_OTLP_ENDPOINT` da aplicação para o Collector (não mais direto para o Jaeger)
-- [ ] Garantir que `docker compose config` mostra o serviço `otel-collector`
-- [ ] Uma requisição `/ask` que chega ao modelo gera um trace com **um span por etapa**, no mínimo:
-  - [ ] span de **consulta ao cache** (exato + semântico)
-  - [ ] span de **busca de trechos** (`retrieval.search`)
-  - [ ] span de **chamada ao modelo** (`llm.chat`)
-- [ ] Manter o nome do serviço `vereda-assistant`
-- [ ] Span da chamada ao modelo segue as **GenAI semantic conventions**:
-  - [ ] `gen_ai.request.model`
-  - [ ] `gen_ai.usage.input_tokens` ← `usage.prompt_tokens`
-  - [ ] `gen_ai.usage.output_tokens` ← `usage.completion_tokens`
-  - [ ] `gen_ai.usage.cache_read.input_tokens` ← `usage.prompt_tokens_details.cached_tokens`
-- [ ] Span raiz carrega empresa e origem da resposta: `app.tenant_id` e `app.origin`
-- [ ] Política de captura de conteúdo decidida pelo ambiente, **numa configuração só** (leitura de `APP_ENV`):
-  - [ ] `production`: nenhum conteúdo (pergunta, mensagens, resposta) vai para o trace
-  - [ ] `development`: as mensagens enviadas ao modelo (system e user) vão ao trace (para o suporte investigar); pergunta e resposta podem ir também
-- [ ] Documentar no README como subir em cada ambiente (`production` e `development`)
-- [ ] **Redação no Collector**: em qualquer ambiente, CPF (`\d{3}\.\d{3}\.\d{3}-\d{2}`) e salários do `hr-fake` (`4.850,00`, `3.200,00`, `7.400,00`, `5.950,00`) **nunca** chegam ao Jaeger
-- [ ] Atenção às armadilhas de configuração do Collector (registrar na memória do trabalho):
-  - [ ] `APP_ENV: production` está fixo em `environment:` no compose (tem precedência sobre `env_file`) — mudar o compose para permitir alternar o ambiente
-  - [ ] `${...}` no Collector é expansão de variável de ambiente → grupo de captura em regex se escreve `$${1}`
-  - [ ] strings OTTL com aspas duplas (envolver a instrução em aspas simples no YAML) e cada `\` da regex dobrado
-  - [ ] Se o Collector cair na subida, ver `docker compose logs otel-collector`
-- [ ] Confirmar a redação **antes** de mexer no resto (correções)
+- [x] Adicionar o serviço `otel-collector` ao `compose.yaml` (imagem `otel/opentelemetry-collector-contrib`), com a configuração versionada em `otel/`
+- [x] Apontar `OTEL_EXPORTER_OTLP_ENDPOINT` da aplicação para o Collector (não mais direto para o Jaeger)
+- [x] Garantir que `docker compose config` mostra o serviço `otel-collector`
+- [x] Uma requisição `/ask` que chega ao modelo gera um trace com **um span por etapa**, no mínimo:
+  - [x] span de **consulta ao cache** (exato + semântico)
+  - [x] span de **busca de trechos** (`retrieval.search`)
+  - [x] span de **chamada ao modelo** (`llm.chat`)
+- [x] Manter o nome do serviço `vereda-assistant`
+- [x] Span da chamada ao modelo segue as **GenAI semantic conventions**:
+  - [x] `gen_ai.request.model`
+  - [x] `gen_ai.usage.input_tokens` ← `usage.prompt_tokens`
+  - [x] `gen_ai.usage.output_tokens` ← `usage.completion_tokens`
+  - [x] `gen_ai.usage.cache_read.input_tokens` ← `usage.prompt_tokens_details.cached_tokens`
+- [x] Span raiz carrega empresa e origem da resposta: `app.tenant_id` e `app.origin`
+- [x] Política de captura de conteúdo decidida pelo ambiente, **numa configuração só** (leitura de `APP_ENV`):
+  - [x] `production`: nenhum conteúdo (pergunta, mensagens, resposta) vai para o trace
+  - [x] `development`: as mensagens enviadas ao modelo (system e user) vão ao trace (para o suporte investigar); pergunta e resposta podem ir também
+- [x] Documentar no README como subir em cada ambiente (`production` e `development`)
+- [x] **Redação no Collector**: em qualquer ambiente, CPF (`\d{3}\.\d{3}\.\d{3}-\d{2}`) e salários do `hr-fake` (`4.850,00`, `3.200,00`, `7.400,00`, `5.950,00`) **nunca** chegam ao Jaeger
+- [x] Atenção às armadilhas de configuração do Collector (registrar na memória do trabalho):
+  - [x] `APP_ENV: production` está fixo em `environment:` no compose (tem precedência sobre `env_file`) — mudar o compose para permitir alternar o ambiente
+  - [x] `${...}` no Collector é expansão de variável de ambiente → grupo de captura em regex se escreve `$${1}`
+  - [x] strings OTTL com aspas duplas (envolver a instrução em aspas simples no YAML) e cada `\` da regex dobrado
+  - [x] Se o Collector cair na subida, ver `docker compose logs otel-collector`
+- [x] Confirmar a redação **antes** de mexer no resto (correções)
 
 ---
 

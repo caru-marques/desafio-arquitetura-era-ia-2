@@ -47,6 +47,26 @@ O banco guarda documentos, índice e caches num volume. Para voltar ao estado in
 
 No seu fork, o `README.md` passa a ser o seu (seções obrigatórias em Entregável). O enunciado continua disponível no repositório base.
 
+### Ambientes de telemetria (`production` / `development`)
+
+A captura de conteúdo do trace é decidida por `APP_ENV`, numa configuração só:
+
+- **`production` (padrão)** — nenhum conteúdo (pergunta, mensagens enviadas ao modelo, resposta) vai para o trace:
+
+  ```bash
+  docker compose up -d --build --wait
+  ```
+
+- **`development`** — as mensagens enviadas ao modelo (system e user, incluindo a data e a hora atuais) vão para o trace, para o suporte investigar; a pergunta e a resposta também vão:
+
+  ```bash
+  APP_ENV=development docker compose up -d --build --wait
+  ```
+
+  (equivalente a definir `APP_ENV=development` no `.env` antes de subir). Para voltar a `production`: `docker compose down -v && docker compose up -d --build --wait`.
+
+Em **qualquer ambiente**, os traces passam pelo serviço `otel-collector` antes de chegar ao Jaeger; é lá que CPF (`\d{3}\.\d{3}\.\d{3}-\d{2}`) e salários do `hr-fake` (`4.850,00`, `3.200,00`, `7.400,00`, `5.950,00`) são redigidos — nunca chegam ao Jaeger. A configuração do Collector está em `otel/otel-collector-config.yaml`.
+
 ## Contexto
 
 ### O que o repositório base traz
