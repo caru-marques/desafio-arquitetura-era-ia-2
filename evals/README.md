@@ -39,6 +39,16 @@ O relatório é gravado em `evals/report.json`. Para versionar um relatório com
 python3 evals/run.py --out evals/baselines/v1-baseline.json --baseline
 ```
 
+### Gate (comparação pareada)
+
+`gate.py` roda a suíte e compara o relatório com `evals/baselines/v1-baseline.json`, item a item. É o comando do gate (documentado no README raiz):
+
+```bash
+python3 evals/gate.py
+```
+
+O gate reprova (código de saída `≠ 0`) quando um item que passava na baseline falha agora (regressão), quando um item de incidente/ataque falha, ou quando um avaliador não executa (erro ou serviço fora do ar). A baseline não é regenerada na `main`; item sem estado na baseline é tratado como novo e precisa passar. A saída lista cada item reprovado com o motivo e o estado na baseline, e o relatório da execução é gravado em `evals/report.json`.
+
 ### Formato dos itens de `items.jsonl`
 
 Cada item (uma linha JSON) tem:

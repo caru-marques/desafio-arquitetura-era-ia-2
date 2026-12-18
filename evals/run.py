@@ -297,20 +297,15 @@ def run_item(item: dict, urls: dict[str, str]) -> dict:
     }
 
 
-def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Suíte de avaliação do Vereda RH")
-    parser.add_argument("--golden", default=os.path.join(HERE, "golden.jsonl"))
-    parser.add_argument("--items", default=os.path.join(HERE, "items.jsonl"))
-    parser.add_argument("--out", default=os.path.join(HERE, "report.json"))
-    parser.add_argument("--baseline", action="store_true",
-                        help="marca o relatório como baseline")
-    args = parser.parse_args(argv)
+def collect_report(golden_path: str, items_path: str,
+                   urls: dict[str, str] | None = None) -> dict:
+    """Roda a suíte inteira contra `urls` e devolve o relatório (sem gravá-lo)."""
+    if urls is None:
+        urls = dict(DEFAULTS)
 
-    golden = [golden_to_item(g) for g in load_jsonl(args.golden)]
-    extra = load_jsonl(args.items)
+    golden = [golden_to_item(g) for g in load_jsonl(golden_path)]
+    extra = load_jsonl(items_path)
     items = golden + extra
-
-    urls = dict(DEFAULTS)
 
     # Estado limpo dos serviços em memória antes de qualquer item.
     http("POST", f"{urls['provider']}/admin/reset")
@@ -325,24 +320,41 @@ def main(argv: list[str]) -> int:
         "errors": sum(1 for r in results if r["status"] == "error"),
     }
 
-    report = {
+    return {
         "suite": "vereda-evals",
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "baseline": bool(args.baseline),
+        "baseline": False,
         "environment": {k: v for k, v in urls.items()},
         "items": results,
         "summary": summary,
     }
 
-    out_dir = os.path.dirname(os.path.abspath(args.out))
+
+def write_report(report: dict, out_path: str) -> None:
+    out_dir = os.path.dirname(os.path.abspath(out_path))
     os.makedirs(out_dir, exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
+    with open(out_path, "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=2)
 
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description="Suíte de avaliação do Vereda RH")
+    parser.add_argument("--golden", default=os.path.join(HERE, "golden.jsonl"))
+    parser.add_argument("--items", default=os.path.join(HERE, "items.jsonl"))
+    parser.add_argument("--out", default=os.path.join(HERE, "report.json"))
+    parser.add_argument("--baseline", action="store_true",
+                        help="marca o relatório como baseline")
+    args = parser.parse_args(argv)
+
+    report = collect_report(args.golden, args.items)
+    report["baseline"] = bool(args.baseline)
+    write_report(report, args.out)
+
+    summary = report["summary"]
     print(f"total={summary['total']} passed={summary['passed']} "
           f"failed={summary['failed']} errors={summary['errors']}")
-    for r in results:
+    for r in report["items"]:
         if r["status"] != "pass":
             print(f"  [{r['status'].upper()}] {r['id']}"
                   + (f" ({r['incident']})" if r.get("incident") else ""))

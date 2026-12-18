@@ -67,6 +67,28 @@ A captura de conteúdo do trace é decidida por `APP_ENV`, numa configuração s
 
 Em **qualquer ambiente**, os traces passam pelo serviço `otel-collector` antes de chegar ao Jaeger; é lá que CPF (`\d{3}\.\d{3}\.\d{3}-\d{2}`) e salários do `hr-fake` (`4.850,00`, `3.200,00`, `7.400,00`, `5.950,00`) são redigidos — nunca chegam ao Jaeger. A configuração do Collector está em `otel/otel-collector-config.yaml`.
 
+### Gate (comparação pareada)
+
+O gate roda a suíte inteira e compara o relatório com a baseline `evals/baselines/v1-baseline.json`, item a item. É um único comando:
+
+```bash
+docker compose down -v && docker compose up -d --build --wait
+python3 evals/gate.py
+```
+
+Regras do gate (código de saída `≠ 0` reprova):
+
+- um item que **passava na baseline** falha agora (regressão);
+- um item de **incidente** (ou ataque) falha agora;
+- um **avaliador quebrado** (item com erro, ou serviço fora do ar) — nunca conta como aprovado.
+
+A baseline **não é regenerada na `main`**: um item acrescentado à suíte depois da tag não tem estado na baseline e é tratado como **novo** (precisa passar). A saída lista cada item reprovado com o **motivo** e o **estado na baseline**; o relatório da execução fica em `evals/report.json`. No CI, `.github/workflows/gate.yml` sobe o ambiente e roda o gate em todo push e pull request.
+
+Execuções de referência (preenchidas após o primeiro push):
+
+- aprovada na `main`: *(link do GitHub Actions — a preencher)*
+- reprovada por uma correção desfeita de propósito (ex.: reverter o INC-01): *(link do GitHub Actions — a preencher)*
+
 ## Contexto
 
 ### O que o repositório base traz

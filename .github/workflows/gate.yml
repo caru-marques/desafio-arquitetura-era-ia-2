@@ -1,0 +1,25 @@
+name: Gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Preparar ambiente
+        run: cp .env.example .env
+
+      - name: Subir o ambiente
+        run: docker compose up -d --build --wait
+
+      - name: Rodar o gate
+        run: python3 evals/gate.py
+
+      - name: Logs em caso de falha
+        if: failure()
+        run: docker compose ps && docker compose logs

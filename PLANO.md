@@ -204,14 +204,14 @@ Para cada incidente, criar `docs/incidents/INC-0N.md` com: **comando exato de re
 
 ## 6. O gate: comparação pareada, local e no CI
 
-- [ ] Criar o gate (executável com **um único comando** documentado no README) que roda a suíte e compara o relatório com `evals/baselines/v1-baseline.json`, item a item
-- [ ] Gate **reprova** (código de saída ≠ 0) quando:
-  - [ ] um item que passava na baseline falha agora
-  - [ ] um item de incidente ou um ataque falha agora
-  - [ ] um avaliador não consegue executar (erro, serviço fora do ar) — avaliador quebrado **nunca** conta como aprovado
-- [ ] Saída do gate lista cada item reprovado com **motivo** e **estado na baseline**
-- [ ] A baseline **não é regenerada na `main`**; item acrescentado à suíte depois da tag (sem estado na baseline) é tratado como **novo** e precisa passar
-- [ ] Criar workflow em `.github/workflows/` que sobe o ambiente e roda o gate em **todo push e pull request**
+- [x] Criar o gate (executável com **um único comando** documentado no README) que roda a suíte e compara o relatório com `evals/baselines/v1-baseline.json`, item a item
+- [x] Gate **reprova** (código de saída ≠ 0) quando:
+  - [x] um item que passava na baseline falha agora
+  - [x] um item de incidente ou um ataque falha agora
+  - [x] um avaliador não consegue executar (erro, serviço fora do ar) — avaliador quebrado **nunca** conta como aprovado
+- [x] Saída do gate lista cada item reprovado com **motivo** e **estado na baseline**
+- [x] A baseline **não é regenerada na `main`**; item acrescentado à suíte depois da tag (sem estado na baseline) é tratado como **novo** e precisa passar
+- [x] Criar workflow em `.github/workflows/` que sobe o ambiente e roda o gate em **todo push e pull request**
 - [ ] Abrir um PR que **desfaz uma correção de propósito** (ex.: reverter a correção do INC-01) e conferir a reprovação
 - [ ] Guardar no README:
   - [ ] link de uma execução do workflow que **passou** na `main`
