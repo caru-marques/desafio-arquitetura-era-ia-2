@@ -1,0 +1,29 @@
+evals/run.py
+  s_01910f3b1f067d::t_76e81a0eff9ae6 300-307,323,327,333-335,337,340-354,357
+.github/workflows/gate.yml
+  s_01910f3b1f067d::t_7e48b2eb7eea41 1-25
+PLANO.md
+  s_01910f3b1f067d::t_bd97e7ee8b0385 207-214
+evals/README.md
+  s_01910f3b1f067d::t_09b43b52b14306 42-51
+README.md
+  s_01910f3b1f067d::t_d9edc555f7ac72 70-91
+evals/gate.py
+  s_01910f3b1f067d::t_e9f26d695afe97 1-127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d583c72ee8c87de0ad01902bd7c28189f03ebc1f",
+  "prompts": {},
+  "sessions": {
+    "s_01910f3b1f067d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9a417b3c-d02b-4ecc-bd46-4e2dbc4f475e",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
