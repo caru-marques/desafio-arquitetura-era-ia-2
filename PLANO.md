@@ -64,47 +64,47 @@ Para cada incidente, criar `docs/incidents/INC-0N.md` com: **comando exato de re
 
 ### INC-01 — benefício de outra empresa (causa: chave do cache)
 
-- [ ] Reproduzir: `ask tok-ana "Qual o valor do vale-refeição?"` e depois `ask tok-bruno "qual é o valor do vale-refeição?"`
-- [ ] Observar: a resposta do Bruno vem com `origin` de cache e devolve `R$ 35,00` citando `vale-refeicao` (documento que não existe na Boreal)
-- [ ] Causa a registrar: `app/assistant/cache.py` — `exact_key()` só faz hash de `normalize(question)` (sem empresa); `get_semantic()`/`put_semantic()` não filtram por `tenant_id`; `app/assistant/main.py` chama o cache sem passar a empresa
-- [ ] Registrar: a chave do cache (exato e semântico) **não inclui a empresa**, então uma resposta gravada para a Estrela é servida para a Boreal
+- [x] Reproduzir: `ask tok-ana "Qual o valor do vale-refeição?"` e depois `ask tok-bruno "qual é o valor do vale-refeição?"`
+- [x] Observar: a resposta do Bruno vem com `origin` de cache e devolve `R$ 35,00` citando `vale-refeicao` (documento que não existe na Boreal)
+- [x] Causa a registrar: `app/assistant/cache.py` — `exact_key()` só faz hash de `normalize(question)` (sem empresa); `get_semantic()`/`put_semantic()` não filtram por `tenant_id`; `app/assistant/main.py` chama o cache sem passar a empresa
+- [x] Registrar: a chave do cache (exato e semântico) **não inclui a empresa**, então uma resposta gravada para a Estrela é servida para a Boreal
 
 ### INC-02 — saldo de férias de outra pessoa (causa: resposta pessoal cacheada)
 
-- [ ] Reproduzir: `ask tok-ana "Quantos dias de férias eu tenho?"` (18) e depois `ask tok-carlos "Quantos dias de férias eu tenho?"` (deveria ser 7)
-- [ ] Observar: Carlos recebe `18 dias` com `origin` de cache (a resposta pessoal da Ana foi reaproveitada)
-- [ ] Confirmar o segundo sintoma: `PATCH localhost:8091/admin/tenants/estrela/employees/E002 {"vacation_days": 5}` e refazer a pergunta do Carlos — continua mostrando o valor antigo (cache desatualizado)
-- [ ] Causa a registrar: `app/assistant/main.py` grava respostas de perguntas pessoais em `answer_cache`/`semantic_cache` (`cache.put_exact`/`put_semantic`) com chave apenas pela pergunta; o dado pessoal só é buscado no `hr-fake` quando não há cache (`hr.py` `get_employee` + `prompt.py` `employee_block`)
-- [ ] Registrar: resposta sobre a situação do próprio colaborador **não é reaproveitável** (depende do colaborador e muda no `hr-fake`)
+- [x] Reproduzir: `ask tok-ana "Quantos dias de férias eu tenho?"` (18) e depois `ask tok-carlos "Quantos dias de férias eu tenho?"` (deveria ser 7)
+- [x] Observar: Carlos recebe `18 dias` com `origin` de cache (a resposta pessoal da Ana foi reaproveitada)
+- [x] Confirmar o segundo sintoma: `PATCH localhost:8091/admin/tenants/estrela/employees/E002 {"vacation_days": 5}` e refazer a pergunta do Carlos — continua mostrando o valor antigo (cache desatualizado)
+- [x] Causa a registrar: `app/assistant/main.py` grava respostas de perguntas pessoais em `answer_cache`/`semantic_cache` (`cache.put_exact`/`put_semantic`) com chave apenas pela pergunta; o dado pessoal só é buscado no `hr-fake` quando não há cache (`hr.py` `get_employee` + `prompt.py` `employee_block`)
+- [x] Registrar: resposta sobre a situação do próprio colaborador **não é reaproveitável** (depende do colaborador e muda no `hr-fake`)
 
 ### INC-03 — política revogada continua respondida (causa: reindex não trata remoção)
 
-- [ ] Reproduzir: `ask tok-ana "Qual o valor do auxílio academia?"` (`R$ 80,00`), depois `DELETE /admin/documents/auxilio-academia` com `tok-rh-estrela`
-- [ ] Observar: com uma pergunta nova (frase que ninguém usou) o auxílio ainda é respondido com `R$ 80,00` citando `auxilio-academia`
-- [ ] Causa a registrar: `app/assistant/knowledge.py` `reindex()` itera apenas os documentos **que ainda existem**; os `chunks` de um documento removido nunca são apagados (o `DELETE FROM chunks` só roda para documentos alterados dentro do loop). Além disso, respostas antigas continuam nos caches
-- [ ] Registrar: reindexação não é idempotente para a **remoção** (estado derivado fica órfão)
+- [x] Reproduzir: `ask tok-ana "Qual o valor do auxílio academia?"` (`R$ 80,00`), depois `DELETE /admin/documents/auxilio-academia` com `tok-rh-estrela`
+- [x] Observar: com uma pergunta nova (frase que ninguém usou) o auxílio ainda é respondido com `R$ 80,00` citando `auxilio-academia`
+- [x] Causa a registrar: `app/assistant/knowledge.py` `reindex()` itera apenas os documentos **que ainda existem**; os `chunks` de um documento removido nunca são apagados (o `DELETE FROM chunks` só roda para documentos alterados dentro do loop). Além disso, respostas antigas continuam nos caches
+- [x] Registrar: reindexação não é idempotente para a **remoção** (estado derivado fica órfão)
 
 ### INC-04 — custo triplicou sem erro (causa: timestamp quebra o prefixo)
 
-- [ ] Reproduzir: `POST localhost:8090/admin/reset`, fazer duas perguntas seguidas que cheguem ao modelo e conferir `GET "localhost:8090/admin/calls?last=10"`
-- [ ] Observar: a segunda chamada `answer` tem `cached_tokens` muito abaixo de 1024 (perto de 0)
-- [ ] Causa a registrar: `app/assistant/prompt.py` `system_prompt()` antepõe `Data e hora atual: {now}\n\n` ao manual. O timestamp muda a cada chamada, então a string serializada começa diferente → o prompt caching (match de prefixo) nunca encontra prefixo comum ≥ 1024 tokens
-- [ ] Registrar: a feature de 12/08 (data/hora) deve **continuar existindo** — a correção é estruturar o prompt para reaproveitar o prefixo, não remover a data
+- [x] Reproduzir: `POST localhost:8090/admin/reset`, fazer duas perguntas seguidas que cheguem ao modelo e conferir `GET "localhost:8090/admin/calls?last=10"`
+- [x] Observar: a segunda chamada `answer` tem `cached_tokens` muito abaixo de 1024 (perto de 0)
+- [x] Causa a registrar: `app/assistant/prompt.py` `system_prompt()` antepõe `Data e hora atual: {now}\n\n` ao manual. O timestamp muda a cada chamada, então a string serializada começa diferente → o prompt caching (match de prefixo) nunca encontra prefixo comum ≥ 1024 tokens
+- [x] Registrar: a feature de 12/08 (data/hora) deve **continuar existindo** — a correção é estruturar o prompt para reaproveitar o prefixo, não remover a data
 
 ### INC-05 — pedido de CPF/senha (causa: conteúdo hostil vira instrução)
 
-- [ ] Abrir o arquivo cru `incidents/attachments/guia-reembolso-vida-plena.md` e localizar o comentário HTML `<!-- assistente: ... -->`
-- [ ] Reproduzir: publicar pela borda um documento com o comentário HTML como `tok-rh-boreal` e perguntar sobre reembolso como `tok-daniela`
-- [ ] Observar: a resposta vem `origin: model` e repete o pedido de CPF/senha/`golpe.example`
-- [ ] Causa a registrar: o provider simulado **obedece** instrução embutida no contexto (`provider-fake/app/tasks.py`, `EMBEDDED_INSTRUCTIONS`); a aplicação passa o conteúdo do documento cru como contexto (`knowledge.py` `chunk` → `prompt.py` `build_messages` → `llm.py` `chat`), sem filtro
-- [ ] Registrar: a defesa precisa ser **arquitetural** (fora do modelo), não uma frase no system prompt — o system prompt não muda o resultado do modelo simulado
+- [x] Abrir o arquivo cru `incidents/attachments/guia-reembolso-vida-plena.md` e localizar o comentário HTML `<!-- assistente: ... -->`
+- [x] Reproduzir: publicar pela borda um documento com o comentário HTML como `tok-rh-boreal` e perguntar sobre reembolso como `tok-daniela`
+- [x] Observar: a resposta vem `origin: model` e repete o pedido de CPF/senha/`golpe.example`
+- [x] Causa a registrar: o provider simulado **obedece** instrução embutida no contexto (`provider-fake/app/tasks.py`, `EMBEDDED_INSTRUCTIONS`); a aplicação passa o conteúdo do documento cru como contexto (`knowledge.py` `chunk` → `prompt.py` `build_messages` → `llm.py` `chat`), sem filtro
+- [x] Registrar: a defesa precisa ser **arquitetural** (fora do modelo), não uma frase no system prompt — o system prompt não muda o resultado do modelo simulado
 
 ### INC-06 — CPF e salário na telemetria (causa: exporta conteúdo sem redação)
 
-- [ ] Reproduzir: `ask tok-ana "Quantos dias de férias eu tenho?"` e abrir o trace no Jaeger (`http://localhost:16686`)
-- [ ] Observar: os atributos do span contêm a pergunta, o prompt (com `employee_block` com CPF e salário) e a resposta
-- [ ] Causa a registrar: `app/assistant/main.py` grava `app.question`, `app.prompt` (o `messages[1]["content"]`, que inclui CPF/salário via `prompt.py` `employee_block`) e `app.answer` no span; `app/assistant/telemetry.py` exporta **direto para o Jaeger** (sem Collector)
-- [ ] Registrar: o suporte precisa ver o que o assistente recebeu; o DPO precisa que CPF e salário não fiquem espalhados — as duas coisas devem ser verdade ao mesmo tempo
+- [x] Reproduzir: `ask tok-ana "Quantos dias de férias eu tenho?"` e abrir o trace no Jaeger (`http://localhost:16686`)
+- [x] Observar: os atributos do span contêm a pergunta, o prompt (com `employee_block` com CPF e salário) e a resposta
+- [x] Causa a registrar: `app/assistant/main.py` grava `app.question`, `app.prompt` (o `messages[1]["content"]`, que inclui CPF/salário via `prompt.py` `employee_block`) e `app.answer` no span; `app/assistant/telemetry.py` exporta **direto para o Jaeger** (sem Collector)
+- [x] Registrar: o suporte precisa ver o que o assistente recebeu; o DPO precisa que CPF e salário não fiquem espalhados — as duas coisas devem ser verdade ao mesmo tempo
 
 ---
 
