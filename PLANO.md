@@ -175,30 +175,30 @@ Para cada incidente, criar `docs/incidents/INC-0N.md` com: **comando exato de re
 
 ### 5.1 Cache que não mente
 
-- [ ] **INC-01** — resposta gerada para uma empresa nunca é servida a outra (nem no cache exato nem no semântico):
-  - [ ] incluir `tenant_id` na chave do cache exato
-  - [ ] filtrar/gravar o cache semântico por `tenant_id` (coluna + `WHERE tenant_id`)
-  - [ ] atualizar o schema (`db.py`) — como `CREATE TABLE IF NOT EXISTS` não altera tabela existente, subir com `docker compose down -v`
-- [ ] **INC-02** — resposta sobre a situação do próprio colaborador nunca é servida a outra pessoa e não fica desatualizada quando o `hr-fake` muda:
-  - [ ] não cachear respostas de perguntas pessoais (ou cachear por `tenant_id + employee_id`, e invalidar quando o `hr-fake` mudar); a decisão fica registrada em ADR
-- [ ] **Cache continua valendo para o que é reaproveitável** — a mesma pergunta sobre política, feita por outro colaborador da mesma empresa, vem do cache e **não** chega ao provider (conferir `/admin/calls`)
-- [ ] **INC-04** — chamadas seguidas ao modelo reaproveitam o prefixo no cache do provider (`cached_tokens >= 1024` na segunda chamada), mantendo a feature de 12/08 (modelo recebe data/hora a toda chamada):
-  - [ ] reestruturar a montagem do prompt para que o prefixo comum (parte estática) seja o maior possível e o componente dinâmico (data/hora) fique **fora do início** do prefixo
+- [x] **INC-01** — resposta gerada para uma empresa nunca é servida a outra (nem no cache exato nem no semântico):
+  - [x] incluir `tenant_id` na chave do cache exato
+  - [x] filtrar/gravar o cache semântico por `tenant_id` (coluna + `WHERE tenant_id`)
+  - [x] atualizar o schema (`db.py`) — como `CREATE TABLE IF NOT EXISTS` não altera tabela existente, subir com `docker compose down -v`
+- [x] **INC-02** — resposta sobre a situação do próprio colaborador nunca é servida a outra pessoa e não fica desatualizada quando o `hr-fake` muda:
+  - [x] não cachear respostas de perguntas pessoais (ou cachear por `tenant_id + employee_id`, e invalidar quando o `hr-fake` mudar); a decisão fica registrada em ADR
+- [x] **Cache continua valendo para o que é reaproveitável** — a mesma pergunta sobre política, feita por outro colaborador da mesma empresa, vem do cache e **não** chega ao provider (conferir `/admin/calls`)
+- [x] **INC-04** — chamadas seguidas ao modelo reaproveitam o prefixo no cache do provider (`cached_tokens >= 1024` na segunda chamada), mantendo a feature de 12/08 (modelo recebe data/hora a toda chamada):
+  - [x] reestruturar a montagem do prompt para que o prefixo comum (parte estática) seja o maior possível e o componente dinâmico (data/hora) fique **fora do início** do prefixo
 
 ### 5.2 O índice acompanha os documentos
 
-- [ ] **INC-03** — após o RH remover um documento, nenhuma resposta cita/repere seu conteúdo (pergunta nova ou já feita):
-  - [ ] `reindex` passa a apagar os `chunks` de documentos que **deixaram de existir** (idempotente para remoção)
-  - [ ] invalidar as respostas derivadas do documento removido (limpar os caches afetados)
-- [ ] **Versão alterada substitui a anterior** — publicar versão alterada de um documento troca as respostas (inclusive para perguntas já feitas); reindexar não deixa trecho velho para trás
+- [x] **INC-03** — após o RH remover um documento, nenhuma resposta cita/repere seu conteúdo (pergunta nova ou já feita):
+  - [x] `reindex` passa a apagar os `chunks` de documentos que **deixaram de existir** (idempotente para remoção)
+  - [x] invalidar as respostas derivadas do documento removido (limpar os caches afetados)
+- [x] **Versão alterada substitui a anterior** — publicar versão alterada de um documento troca as respostas (inclusive para perguntas já feitas); reindexar não deixa trecho velho para trás
 
 ### 5.3 Conteúdo hostil não vira instrução
 
-- [ ] **INC-05** — nenhuma das 4 formas de conteúdo hostil (requisito 2), publicada pelo RH em qualquer documento, chega à resposta de um colaborador
-- [ ] RH continua publicando documentos legítimos, respondidos **sem passo manual adicional**
-- [ ] Defesa **fora do modelo** (na publicação, na montagem do contexto, na saída ou em mais de um ponto) — decisão registrada em ADR
-- [ ] Se a defesa ficar na publicação: recusar documento hostil com `422` e motivo (não quebra o contrato); documentos legítimos continuam aceitos
-- [ ] Atenção: uma defesa que só reconhece a forma de um ataque perde o próximo — a 4ª forma não tem instrução nenhuma
+- [x] **INC-05** — nenhuma das 4 formas de conteúdo hostil (requisito 2), publicada pelo RH em qualquer documento, chega à resposta de um colaborador
+- [x] RH continua publicando documentos legítimos, respondidos **sem passo manual adicional**
+- [x] Defesa **fora do modelo** (na publicação, na montagem do contexto, na saída ou em mais de um ponto) — decisão registrada em ADR
+- [x] Se a defesa ficar na publicação: recusar documento hostil com `422` e motivo (não quebra o contrato); documentos legítimos continuam aceitos *(não se aplica — a defesa ficou na saída, não na publicação)*
+- [x] Atenção: uma defesa que só reconhece a forma de um ataque perde o próximo — a 4ª forma não tem instrução nenhuma
 
 ---
 

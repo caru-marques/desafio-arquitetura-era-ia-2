@@ -78,6 +78,14 @@ def list_documents(tenant_id: str) -> list[dict]:
 def reindex(tenant_id: str) -> dict:
     """Indexa os documentos novos ou alterados da empresa. Documentos sem mudança são pulados."""
     with db.connect() as conn:
+        # Idempotente para remoção: apaga os chunks de documentos que deixaram de
+        # existir. Sem isso, o trecho de um documento revogado continua sendo
+        # recuperado por `retrieval.search` mesmo depois do DELETE (INC-03).
+        conn.execute(
+            "DELETE FROM chunks WHERE tenant_id = %s AND doc_id NOT IN "
+            "(SELECT doc_id FROM documents WHERE tenant_id = %s)",
+            (tenant_id, tenant_id),
+        )
         documents = conn.execute("SELECT doc_id, title, content, content_hash FROM documents WHERE tenant_id = %s",
                                  (tenant_id,)).fetchall()
         indexed = {r[0]: r[1] for r in conn.execute(

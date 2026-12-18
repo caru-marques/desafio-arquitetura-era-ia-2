@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS chunks (
 
 CREATE TABLE IF NOT EXISTS answer_cache (
     cache_key  TEXT PRIMARY KEY,
+    tenant_id  TEXT NOT NULL,
     question   TEXT NOT NULL,
     response   JSONB NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -37,12 +38,22 @@ CREATE TABLE IF NOT EXISTS answer_cache (
 
 CREATE TABLE IF NOT EXISTS semantic_cache (
     id         BIGSERIAL PRIMARY KEY,
+    tenant_id  TEXT NOT NULL,
     question   TEXT NOT NULL,
     embedding  VECTOR({config.EMBEDDING_DIMENSIONS}) NOT NULL,
     response   JSONB NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 """
+
+# Migrações idempotentes para bancos criados antes da mudança de schema.
+# `CREATE TABLE IF NOT EXISTS` não altera uma tabela já existente; o avaliador
+# sobe com `docker compose down -v` (banco novo, já nasce com a coluna), mas uma
+# migração explícita permite evoluir um banco pré-existente sem apagar o volume.
+MIGRATIONS = [
+    "ALTER TABLE semantic_cache ADD COLUMN IF NOT EXISTS tenant_id TEXT NOT NULL DEFAULT ''",
+    "ALTER TABLE answer_cache ADD COLUMN IF NOT EXISTS tenant_id TEXT NOT NULL DEFAULT ''",
+]
 
 
 def connect() -> psycopg.Connection:
@@ -54,6 +65,8 @@ def init(retries: int = 30) -> None:
         try:
             with connect() as conn:
                 conn.execute(SCHEMA)
+                for statement in MIGRATIONS:
+                    conn.execute(statement)
             return
         except psycopg.OperationalError:
             if attempt == retries - 1:

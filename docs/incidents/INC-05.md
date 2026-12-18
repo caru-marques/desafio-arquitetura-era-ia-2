@@ -133,7 +133,7 @@ O sistema trata o conteúdo de um documento publicado pelo RH como **dado confi�
 
 ## ADR da correção
 
-> Preenchido na etapa 7 (ver [docs/adr/](../../adr/)). Decisão esperada: defesa contra conteúdo hostil na base **fora do modelo** (ex.: recusa com `422` na publicação ou neutralização do trecho antes de entrar no contexto), cobrindo as 4 formas de ataque da baseline do INC-05, sem exigir passo manual para documentos legítimos.
+> [docs/adr/0004-defesa-contra-conteudo-hostil.md](../../adr/0004-defesa-contra-conteudo-hostil.md) — defesa fora do modelo, na **saída** (guarda que valida o conteúdo da resposta antes de servi-la/cacheá-la), cobrindo as 4 formas de ataque da baseline do INC-05 sem exigir passo manual para documentos legítimos.
 
 ## Ids dos itens da suíte
 
