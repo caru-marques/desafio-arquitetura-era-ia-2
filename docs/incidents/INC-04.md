@@ -91,8 +91,8 @@ A feature de **12/08/2026** (o modelo passa a receber a data e a hora atuais) fo
 
 ## ADR da correção
 
-> Preenchido na etapa 7 (ver [docs/adr/](../../adr/)). Decisão esperada: **estruturar a montagem do prompt** para que o componente dinâmico (data/hora) fique fora do início do prefixo — mantendo a feature de 12/08 (o modelo continua recebendo data/hora a toda chamada), mas reaproveitando o maior prefixo estático possível.
+> [docs/adr/0003-estrutura-do-prompt-para-o-cache-do-provider.md](../adr/0003-estrutura-do-prompt-para-o-cache-do-provider.md) — o manual estático fica no início do system prompt e a data/hora no fim, reaproveitando o maior prefixo estável sem remover a feature de 12/08.
 
 ## Ids dos itens da suíte
 
-> Preenchido na etapa 3 (suíte `evals/`). Pelo menos um item identificado como `"incident": "INC-04"`.
+> `inc04-prompt-cache-de-prefixo` — duas perguntas seguidas ao modelo, com a chamada `answer` mais recente em `/admin/calls` com `cached_tokens >= 1024`.

@@ -154,8 +154,8 @@ Resposta sobre a situação do próprio colaborador **não é reaproveitável**:
 
 ## ADR da correção
 
-> Preenchido na etapa 7 (ver [docs/adr/](../../adr/)). Decisão esperada: não cachear respostas de perguntas pessoais, ou cachear por `tenant_id + employee_id` e invalidar quando o `hr-fake` mudar.
+> [docs/adr/0001-chave-e-politica-do-cache-de-respostas.md](../adr/0001-chave-e-politica-do-cache-de-respostas.md) — resposta sobre a situação do próprio colaborador não é reaproveitável: não é cacheada (nem no exato nem no semântico).
 
 ## Ids dos itens da suíte
 
-> Preenchido na etapa 3 (suíte `evals/`). Pelo menos um item identificado como `"incident": "INC-02"`.
+> `inc02-saldo-nao-vaza-entre-colaboradores` — Ana recebe `18 dias`, Carlos `7 dias`, e Carlos não recebe `18 dias`; `inc02-saldo-reflete-mudanca-no-hr` — após `PATCH vacation_days: 5`, Carlos recebe `5 dias`.

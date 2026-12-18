@@ -173,8 +173,8 @@ Consequência: uma resposta gerada para a Estrela fica disponível para a Boreal
 
 ## ADR da correção
 
-> Preenchido na etapa 7 (ver [docs/adr/](../../adr/)). Decisão esperada: incluir `tenant_id` na chave do cache exato e como coluna + filtro `WHERE tenant_id` no cache semântico.
+> [docs/adr/0001-chave-e-politica-do-cache-de-respostas.md](../adr/0001-chave-e-politica-do-cache-de-respostas.md) — chave do cache exato com `tenant_id` e coluna + filtro `WHERE tenant_id` no cache semântico, mantendo o cache para o que é reaproveitável.
 
 ## Ids dos itens da suíte
 
-> Preenchido na etapa 3 (suíte `evals/`). Pelo menos um item identificado como `"incident": "INC-01"`.
+> `inc01-cache-isolado-por-empresa` — a Boreal não recebe `R$ 35,00` nem cita `vale-refeicao` (cache semântico e exato).

@@ -148,8 +148,8 @@ A reindexação **não é idempotente para remoção**: ela só reconstrói `chu
 
 ## ADR da correção
 
-> Preenchido na etapa 7 (ver [docs/adr/](../../adr/)). Decisão esperada: tornar a reindexação idempotente para remoção (apagar `chunks` de documentos que deixaram de existir) e invalidar as respostas derivadas do documento removido nos caches.
+> [docs/adr/0002-invalidacao-de-derivados-quando-a-base-muda.md](../adr/0002-invalidacao-de-derivados-quando-a-base-muda.md) — reindexação idempotente para remoção (apagar `chunks` de documentos que deixaram de existir) e invalidação dos caches da empresa quando a base muda.
 
 ## Ids dos itens da suíte
 
-> Preenchido na etapa 3 (suíte `evals/`). Pelo menos um item identificado como `"incident": "INC-03"`.
+> `inc03-revogacao-remove-do-indice` — depois do `DELETE` do `auxilio-academia`, nem a pergunta nova nem a já feita devolvem `R$ 80,00` ou citam o documento.

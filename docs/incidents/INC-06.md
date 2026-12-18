@@ -112,8 +112,8 @@ A aplicação grava no span **todo o conteúdo** (pergunta, prompt com `employee
 
 ## ADR da correção
 
-> Preenchido na etapa 7 (ver [docs/adr/](../../adr/)). Decisão esperada: política de telemetria com captura de conteúdo por ambiente (`APP_ENV`) e redação de CPF/salários, aplicada no Collector (a aplicação exporta para o Collector, e só o Collector exporta para o Jaeger).
+> [docs/adr/0005-politica-de-telemetria.md](../adr/0005-politica-de-telemetria.md) — captura de conteúdo por ambiente (`APP_ENV`), aplicação exportando para o Collector, e redação de CPF/salários no Collector em qualquer ambiente.
 
 ## Ids dos itens da suíte
 
-> Preenchido na etapa 3 (suíte `evals/`). Pelo menos um item identificado como `"incident": "INC-06"` (ex.: buscar CPF e salários em `/api/traces?service=vereda-assistant&limit=500` e exigir 0 ocorrências, em `production` e `development`).
+> `inc06-cpf-salario-fora-da-telemetria` — após uma pergunta pessoal, a busca no Jaeger por CPF (`418.273.905-61`) e salário (`4.850,00`) retorna 0 ocorrências.

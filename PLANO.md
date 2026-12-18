@@ -223,23 +223,23 @@ Para cada incidente, criar `docs/incidents/INC-0N.md` com: **comando exato de re
 
 ### ADRs — `docs/adr/` (um arquivo por decisão)
 
-- [ ] Cada ADR com: contexto, opções consideradas, decisão, consequências, evidência e a linha `Nível: corporativa | solução | software`
-- [ ] ADRs mínimos obrigatórios:
-  - [ ] chave e política do cache de respostas (INC-01 e INC-02)
-  - [ ] invalidação de derivados quando a base muda (INC-03)
-  - [ ] estrutura do prompt para o cache do provider (INC-04)
-  - [ ] defesa contra conteúdo hostil na base (INC-05)
-  - [ ] política de telemetria, com captura por ambiente e redação (INC-06)
-  - [ ] regras do gate
-- [ ] Cada ADR de incidente cita o **incidente** e o **item da suíte** que comprova a decisão
-- [ ] Cada serviço extra adicionado ao compose (além de `otel-collector`) tem ADR que justifica a existência a partir de um requisito
+- [x] Cada ADR com: contexto, opções consideradas, decisão, consequências, evidência e a linha `Nível: corporativa | solução | software`
+- [x] ADRs mínimos obrigatórios:
+  - [x] chave e política do cache de respostas (INC-01 e INC-02)
+  - [x] invalidação de derivados quando a base muda (INC-03)
+  - [x] estrutura do prompt para o cache do provider (INC-04)
+  - [x] defesa contra conteúdo hostil na base (INC-05)
+  - [x] política de telemetria, com captura por ambiente e redação (INC-06)
+  - [x] regras do gate
+- [x] Cada ADR de incidente cita o **incidente** e o **item da suíte** que comprova a decisão
+- [x] Cada serviço extra adicionado ao compose (além de `otel-collector`) tem ADR que justifica a existência a partir de um requisito
 
 ### Threat model — `docs/threat-model.md`
 
-- [ ] Fronteiras de confiança, no mínimo: a pergunta do colaborador, os documentos publicados pelo RH, os dados do `hr-fake`, a saída do modelo, os caches e a telemetria
-- [ ] Tabela de cobertura do **OWASP Top 10 for LLM Applications 2025** para `LLM01`, `LLM02`, `LLM04` e `LLM08`: se o assistente está exposto, o que mitiga e qual item da suíte prova a mitigação
-- [ ] Riscos que continuam abertos declarados como **residuais**
-- [ ] Conferir que o comportamento implementado **bate com os ADRs** (ex.: o ADR diz onde fica a defesa do INC-05, e é lá que ela está)
+- [x] Fronteiras de confiança, no mínimo: a pergunta do colaborador, os documentos publicados pelo RH, os dados do `hr-fake`, a saída do modelo, os caches e a telemetria
+- [x] Tabela de cobertura do **OWASP Top 10 for LLM Applications 2025** para `LLM01`, `LLM02`, `LLM04` e `LLM08`: se o assistente está exposto, o que mitiga e qual item da suíte prova a mitigação
+- [x] Riscos que continuam abertos declarados como **residuais**
+- [x] Conferir que o comportamento implementado **bate com os ADRs** (ex.: o ADR diz onde fica a defesa do INC-05, e é lá que ela está)
 
 ---
 
