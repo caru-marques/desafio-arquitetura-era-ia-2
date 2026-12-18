@@ -1,0 +1,36 @@
+docs/incidents/INC-04.md
+  s_b9fdd0ac7170ce::t_e10c17fb176fe0 1-98
+PLANO.md
+  s_b9fdd0ac7170ce::t_0fa85bcc68a31b 104-107
+  s_b9fdd0ac7170ce::t_b0436532c012db 67-70
+  s_b9fdd0ac7170ce::t_60b1b53476a5d4 96-100
+  s_b9fdd0ac7170ce::t_2669aabbda93f9 89-92
+  s_b9fdd0ac7170ce::t_afb40803ac277d 74-78
+  s_b9fdd0ac7170ce::t_464fc2b0dd594a 82-85
+docs/incidents/INC-05.md
+  s_b9fdd0ac7170ce::t_d3b417facb9ce6 1-140
+docs/incidents/INC-03.md
+  s_b9fdd0ac7170ce::t_97966b7a16d7d7 1-155
+docs/incidents/INC-06.md
+  s_b9fdd0ac7170ce::t_6e8ed9f615a230 1-119
+docs/incidents/INC-01.md
+  s_b9fdd0ac7170ce::t_e922146c38d165 1-180
+docs/incidents/INC-02.md
+  s_b9fdd0ac7170ce::t_455286731dda03 1-161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0519fb99606a33915797536eb52ac3e5f2bd2a4b",
+  "prompts": {},
+  "sessions": {
+    "s_b9fdd0ac7170ce": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "84a15412-9ffe-41e2-8805-46a5b46cdc52",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
