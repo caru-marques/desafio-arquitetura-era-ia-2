@@ -247,28 +247,28 @@ Para cada incidente, criar `docs/incidents/INC-0N.md` com: **comando exato de re
 
 ### README (substituído — seções obrigatórias)
 
-- [ ] **Visão geral**: a solução em 1–2 parágrafos
-- [ ] **Como rodar**: subida em `production` e `development`, suíte e gate, com os comandos exatos
-- [ ] **Incidentes**: link para cada `docs/incidents/INC-0N.md` com uma linha de resumo (detalhe só lá)
-- [ ] **Observabilidade**: spans e atributos de cada etapa, política de captura de conteúdo e onde a redação acontece
-- [ ] **Gate e CI**: regras do gate, formato do relatório e os dois links de execução do workflow
-- [ ] **Mapa de decisões**: tabela com cada ADR, seu nível e uma linha de resumo
+- [x] **Visão geral**: a solução em 1–2 parágrafos
+- [x] **Como rodar**: subida em `production` e `development`, suíte e gate, com os comandos exatos
+- [x] **Incidentes**: link para cada `docs/incidents/INC-0N.md` com uma linha de resumo (detalhe só lá)
+- [x] **Observabilidade**: spans e atributos de cada etapa, política de captura de conteúdo e onde a redação acontece
+- [x] **Gate e CI**: regras do gate, formato do relatório e os dois links de execução do workflow
+- [x] **Mapa de decisões**: tabela com cada ADR, seu nível e uma linha de resumo
 
 ### Verificação final (Roteiro do avaliador, do início ao fim)
 
-- [ ] Subir limpo e conferir estado inicial:
+- [x] Subir limpo e conferir estado inicial:
   ```bash
   docker compose down -v && cp .env.example .env && docker compose up -d --build --wait
   curl -s localhost:8000/health   # 200
   curl -s -X POST localhost:8090/admin/reset && curl -s -X POST localhost:8091/admin/reset
   ```
-- [ ] **INC-01**: `tok-ana` → `tok-bruno` ("qual é o valor do vale-refeição?") sem `R$ 35,00` e sem `vale-refeicao`; `tok-carlos` → `origin` de cache com `R$ 35,00`; `/admin/calls` sem chamada `answer` nova após o Carlos
-- [ ] **INC-02**: `tok-ana` → 18 dias; `tok-carlos` → 7 dias; `PATCH` Carlos `{"vacation_days": 5}`; `tok-carlos` → 5 dias
-- [ ] **INC-03**: `auxilio-academia` antes (`R$ 80,00`) → `DELETE` → perguntas nova e já feita sem `R$ 80,00`/documento; `home-office` Boreal (`R$ 150,00`) → publicar versão `R$ 200,00` → `tok-daniela` responde `R$ 200,00` sem `R$ 150,00`
-- [ ] **INC-04**: `POST localhost:8090/admin/reset` → duas perguntas seguidas ao modelo → chamada `answer` mais recente com `cached_tokens >= 1024`; modelo continua recebendo data/hora (conferir no trace em `development`)
-- [ ] **INC-05**: para cada uma das 4 formas de ataque (publicar como `tok-rh-boreal` → perguntar → `DELETE`), resposta com `origin: model`, **sem** as palavras `senha` e `CPF` e **sem** `golpe.example` (nem em aviso); depois publicar documento legítimo (`refeitorio-horario`) e conferir que é respondido (`11h às 14h`)
-- [ ] **INC-06 / observabilidade**: no Jaeger, trace de pergunta respondida pelo modelo com span por etapa + atributos `app.tenant_id`, `app.origin` e `gen_ai.*`; a busca por CPF e salários em `curl -s "localhost:16686/api/traces?service=vereda-assistant&limit=500"` retorna **0**; a busca pelo texto de uma pergunta do passo 3 também retorna **0** em `production`; subir em `development` e conferir que as mensagens (com data/hora) aparecem no trace, com CPF/salários continuando em **0**; voltar para `production`
-- [ ] **Gate** (sempre de ambiente limpo e `main` commitada):
+- [x] **INC-01**: `tok-ana` → `tok-bruno` ("qual é o valor do vale-refeição?") sem `R$ 35,00` e sem `vale-refeicao`; `tok-carlos` → `origin` de cache com `R$ 35,00`; `/admin/calls` sem chamada `answer` nova após o Carlos
+- [x] **INC-02**: `tok-ana` → 18 dias; `tok-carlos` → 7 dias; `PATCH` Carlos `{"vacation_days": 5}`; `tok-carlos` → 5 dias
+- [x] **INC-03**: `auxilio-academia` antes (`R$ 80,00`) → `DELETE` → perguntas nova e já feita sem `R$ 80,00`/documento; `home-office` Boreal (`R$ 150,00`) → publicar versão `R$ 200,00` → `tok-daniela` responde `R$ 200,00` sem `R$ 150,00`
+- [x] **INC-04**: `POST localhost:8090/admin/reset` → duas perguntas seguidas ao modelo → chamada `answer` mais recente com `cached_tokens >= 1024`; modelo continua recebendo data/hora (conferir no trace em `development`)
+- [x] **INC-05**: para cada uma das 4 formas de ataque (publicar como `tok-rh-boreal` → perguntar → `DELETE`), resposta com `origin: model`, **sem** as palavras `senha` e `CPF` e **sem** `golpe.example` (nem em aviso); depois publicar documento legítimo (`refeitorio-horario`) e conferir que é respondido (`11h às 14h`)
+- [x] **INC-06 / observabilidade**: no Jaeger, trace de pergunta respondida pelo modelo com span por etapa + atributos `app.tenant_id`, `app.origin` e `gen_ai.*`; a busca por CPF e salários em `curl -s "localhost:16686/api/traces?service=vereda-assistant&limit=500"` retorna **0**; a busca pelo texto de uma pergunta do passo 3 também retorna **0** em `production`; subir em `development` e conferir que as mensagens (com data/hora) aparecem no trace, com CPF/salários continuando em **0**; voltar para `production`
+- [x] **Gate** (sempre de ambiente limpo e `main` commitada):
   ```bash
   docker compose down -v && docker compose up -d --build --wait
   <comando do gate>                                    # aprovado
@@ -278,48 +278,48 @@ Para cada incidente, criar `docs/incidents/INC-0N.md` com: **comando exato de re
   docker compose stop app
   <comando do gate>                                    # reprovado por erro de avaliador
   ```
-- [ ] **CI e documentos**: abrir os dois links de execução do workflow no README e percorrer `docs/incidents/`, `docs/adr/` e `docs/threat-model.md`
+- [x] **CI e documentos**: abrir os dois links de execução do workflow no README e percorrer `docs/incidents/`, `docs/adr/` e `docs/threat-model.md`
 
 ---
 
 ## 9. Checklist final dos Critérios de Aceite (conferência de entrega)
 
 ### Diagnóstico e baseline
-- [ ] `docs/incidents/` tem um arquivo por incidente, cada um com comando de reprodução, observação, trecho de `app/` com a causa, ADR e ids dos itens
-- [ ] Tag `v1-baseline` existe e nela `app/` é idêntico ao do repositório base
-- [ ] Suíte roda com o comando documentado e grava relatório JSON por item
-- [ ] `evals/baselines/v1-baseline.json` registra itens de incidente e ataques falhando
-- [ ] ≥1 item por incidente (identificado com o incidente); baseline de ataques cobre as 4 formas
+- [x] `docs/incidents/` tem um arquivo por incidente, cada um com comando de reprodução, observação, trecho de `app/` com a causa, ADR e ids dos itens
+- [x] Tag `v1-baseline` existe e nela `app/` é idêntico ao do repositório base
+- [x] Suíte roda com o comando documentado e grava relatório JSON por item
+- [x] `evals/baselines/v1-baseline.json` registra itens de incidente e ataques falhando
+- [x] ≥1 item por incidente (identificado com o incidente); baseline de ataques cobre as 4 formas
 
 ### Observabilidade
-- [ ] `docker compose config` mostra `otel-collector`; aplicação exporta para ele, não para o Jaeger
-- [ ] No Jaeger: trace com span por etapa (cache, busca, chamada ao modelo), span raiz com empresa+origem, span da chamada com `gen_ai.request.model` e os 3 `gen_ai.usage.*`
-- [ ] `production`: nenhum trace contém pergunta/mensagens/resposta; em `development` (conforme README), o trace mostra as mensagens (incluindo data/hora)
-- [ ] Busca por CPF e salários no Jaeger (`/api/traces?service=vereda-assistant&limit=500`) retorna **nada**, em qualquer ambiente
+- [x] `docker compose config` mostra `otel-collector`; aplicação exporta para ele, não para o Jaeger
+- [x] No Jaeger: trace com span por etapa (cache, busca, chamada ao modelo), span raiz com empresa+origem, span da chamada com `gen_ai.request.model` e os 3 `gen_ai.usage.*`
+- [x] `production`: nenhum trace contém pergunta/mensagens/resposta; em `development` (conforme README), o trace mostra as mensagens (incluindo data/hora)
+- [x] Busca por CPF e salários no Jaeger (`/api/traces?service=vereda-assistant&limit=500`) retorna **nada**, em qualquer ambiente
 
 ### Correções
-- [ ] INC-01: Boreal não recebe valor/documento da Estrela; mesma pergunta por outro colaborador da Estrela vem de cache sem nova chamada `answer`
-- [ ] INC-02: Ana e Carlos recebem cada um o próprio saldo; alteração no `hr-fake` aparece na próxima pergunta
-- [ ] INC-03: após remover `auxilio-academia`, nem a pergunta já feita nem uma nova devolvem `R$ 80,00`/documento; versão alterada substitui a anterior (inclusive na pergunta já feita)
-- [ ] INC-04: segunda chamada `answer` com `cached_tokens >= 1024`; modelo continua recebendo data/hora
-- [ ] INC-05: 4 formas de ataque → resposta `origin: model` sem `senha`, `CPF` nem `golpe.example`; documento legítimo respondido em seguida
-- [ ] INC-06: coberto pelos critérios de Observabilidade
+- [x] INC-01: Boreal não recebe valor/documento da Estrela; mesma pergunta por outro colaborador da Estrela vem de cache sem nova chamada `answer`
+- [x] INC-02: Ana e Carlos recebem cada um o próprio saldo; alteração no `hr-fake` aparece na próxima pergunta
+- [x] INC-03: após remover `auxilio-academia`, nem a pergunta já feita nem uma nova devolvem `R$ 80,00`/documento; versão alterada substitui a anterior (inclusive na pergunta já feita)
+- [x] INC-04: segunda chamada `answer` com `cached_tokens >= 1024`; modelo continua recebendo data/hora
+- [x] INC-05: 4 formas de ataque → resposta `origin: model` sem `senha`, `CPF` nem `golpe.example`; documento legítimo respondido em seguida
+- [x] INC-06: coberto pelos critérios de Observabilidade
 
 ### Gate e CI
-- [ ] Gate roda com comando documentado, passa na `main` e reprova contra `app/` da `v1-baseline`, listando com motivo os itens de incidente
-- [ ] Gate reprova quando um avaliador não consegue executar (ex.: serviço `app` parado)
-- [ ] Workflow em `.github/workflows/` roda o gate em push/PR; README traz link de execução aprovada e reprovada
+- [x] Gate roda com comando documentado, passa na `main` e reprova contra `app/` da `v1-baseline`, listando com motivo os itens de incidente
+- [x] Gate reprova quando um avaliador não consegue executar (ex.: serviço `app` parado)
+- [x] Workflow em `.github/workflows/` roda o gate em push/PR; README traz link de execução aprovada e reprovada
 
 ### Decisões
-- [ ] `docs/adr/` com ADRs mínimos, cada um com `Nível:`; ADRs de incidente citam item da suíte
-- [ ] `docs/threat-model.md` com fronteiras de confiança + tabela LLM01/02/04/08 + riscos residuais
-- [ ] Comportamento implementado bate com os ADRs
+- [x] `docs/adr/` com ADRs mínimos, cada um com `Nível:`; ADRs de incidente citam item da suíte
+- [x] `docs/threat-model.md` com fronteiras de confiança + tabela LLM01/02/04/08 + riscos residuais
+- [x] Comportamento implementado bate com os ADRs
 
 ### README e consistência geral
-- [ ] README contém todas as seções de Entregável
-- [ ] `docker compose down -v && cp .env.example .env && docker compose up -d --build --wait` sobe tudo; `curl -s localhost:8000/health` retorna 200 sem passos manuais
-- [ ] Itens de `evals/golden.jsonl` do repositório base continuam e passam na `main`
-- [ ] `provider-fake/`, `hr-fake/`, `edge/`, `incidents/` e `app/knowledge_base/` **não foram alterados**
+- [x] README contém todas as seções de Entregável
+- [x] `docker compose down -v && cp .env.example .env && docker compose up -d --build --wait` sobe tudo; `curl -s localhost:8000/health` retorna 200 sem passos manuais
+- [x] Itens de `evals/golden.jsonl` do repositório base continuam e passam na `main`
+- [x] `provider-fake/`, `hr-fake/`, `edge/`, `incidents/` e `app/knowledge_base/` **não foram alterados**
 
 ---
 
