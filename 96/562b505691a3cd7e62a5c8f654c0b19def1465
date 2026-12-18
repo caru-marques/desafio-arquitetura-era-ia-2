@@ -1,0 +1,49 @@
+PLANO.md
+  s_2bdc324e3849ff::t_f332f95f5e9a98 1-10,15-24,26-34,36-40,42-48,56-347
+  s_20e40c8ef954ed::t_31593d88bf64e5 13
+  s_20e40c8ef954ed::t_c9fe83634cb997 14
+  s_df8cf5dede40f0::t_50478f3bb29a0d 49
+  s_df8cf5dede40f0::t_cd7060eaa74f64 53
+  s_20e40c8ef954ed::t_027e43a49a341d 25
+  s_20e40c8ef954ed::t_7916f7cc25554c 35
+  s_df8cf5dede40f0::t_a1376a3e9dc50a 54
+  s_20e40c8ef954ed::t_95f3f093dd9062 12
+  s_df8cf5dede40f0::t_d194161664a9a7 41
+  s_df8cf5dede40f0::t_e1c0088a01eee2 50
+  s_df8cf5dede40f0::t_eb5a16c93932bd 51
+  s_df8cf5dede40f0::t_9cc3023be2d8fc 52
+  s_20e40c8ef954ed::t_a2bb9a441d3c0f 11
+  s_df8cf5dede40f0::t_832a3d53309d6c 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "96562b505691a3cd7e62a5c8f654c0b19def1465",
+  "prompts": {},
+  "sessions": {
+    "s_20e40c8ef954ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b672b5ac-612a-4081-b527-101269933f5d",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    },
+    "s_2bdc324e3849ff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa7e707f-d7d3-4e58-b72b-578ec385a7b8",
+        "model": "unknown"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    },
+    "s_df8cf5dede40f0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "751ec1fa-9d3d-41fe-840a-09e8e2e57df2",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
