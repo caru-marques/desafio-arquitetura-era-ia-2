@@ -1,0 +1,21 @@
+README.md
+  s_01910f3b1f067d::t_ff599fd74ea45a 87,89-90
+PLANO.md
+  s_01910f3b1f067d::t_ae71701c167cf8 215-218
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c981dc2359ecd83da92a26c6a7c02f1343e02152",
+  "prompts": {},
+  "sessions": {
+    "s_01910f3b1f067d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9a417b3c-d02b-4ecc-bd46-4e2dbc4f475e",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
