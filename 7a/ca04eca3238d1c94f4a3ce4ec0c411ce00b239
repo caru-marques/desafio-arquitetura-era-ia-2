@@ -1,0 +1,20 @@
+app/assistant/cache.py
+  s_01910f3b1f067d::t_2de6b77bf4e6f7 16-17
+  s_01910f3b1f067d::t_e6d51d1e9dcbc3 54-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7aca04eca3238d1c94f4a3ce4ec0c411ce00b239",
+  "prompts": {},
+  "sessions": {
+    "s_01910f3b1f067d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9a417b3c-d02b-4ecc-bd46-4e2dbc4f475e",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
