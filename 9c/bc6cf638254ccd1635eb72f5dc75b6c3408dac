@@ -1,0 +1,46 @@
+app/assistant/retrieval.py
+  s_75c86a3ee1b73c::t_2a8750d491885e 7
+  s_75c86a3ee1b73c::t_b81127953e210d 1
+app/assistant/main.py
+  s_75c86a3ee1b73c::t_86acbd1da01f24 59-75,80,83,97-103
+README.md
+  s_75c86a3ee1b73c::t_f29040cd75b8d8 50-69
+app/assistant/llm.py
+  s_75c86a3ee1b73c::t_7bea1604245b7c 3,13-27
+otel/otel-collector-config.yaml
+  s_75c86a3ee1b73c::t_e6b33562179fec 1-23,25-29,31,33-34,36-41
+  s_75c86a3ee1b73c::t_7c02e8f4aa016b 30,32,35,42-43
+  s_75c86a3ee1b73c::t_d0bc06b3b86bfa 24
+compose.yaml
+  s_75c86a3ee1b73c::t_47af279f123507 36-46,53-57,59,72
+PLANO.md
+  s_c300d02cf7e44e::t_80700bceefb002 136
+  s_c300d02cf7e44e::t_8a53a6a48344e8 135
+  s_75c86a3ee1b73c::t_30c17a8b31c306 144-168
+app/assistant/telemetry.py
+  s_75c86a3ee1b73c::t_55cd90c24d6a4d 22-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9cbc6cf638254ccd1635eb72f5dc75b6c3408dac",
+  "prompts": {},
+  "sessions": {
+    "s_75c86a3ee1b73c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e9d1cc32-b323-4b63-9413-d5d048925314",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    },
+    "s_c300d02cf7e44e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "61174333-3f2a-4421-95e4-4d9d2e85bcce",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
