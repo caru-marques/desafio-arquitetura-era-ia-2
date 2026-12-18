@@ -1,0 +1,44 @@
+docs/incidents/INC-04.md
+  s_cbbfb3df083cad::t_ba035bdd0b7d0c 94,98
+PLANO.md
+  s_cbbfb3df083cad::t_1a3e7f2edf9617 226-235,239-242
+docs/threat-model.md
+  s_cbbfb3df083cad::t_807d7efdef3d94 1-39
+  s_cbbfb3df083cad::t_ceedde54246333 40-45
+docs/incidents/INC-05.md
+  s_cbbfb3df083cad::t_0a767b7aa8768c 140
+docs/adr/0006-regras-do-gate.md
+  s_cbbfb3df083cad::t_4b1dd70fbacf2b 1-44
+docs/adr/0002-invalidacao-de-derivados-quando-a-base-muda.md
+  s_cbbfb3df083cad::t_46612d5ee494cd 1-51
+docs/incidents/INC-02.md
+  s_cbbfb3df083cad::t_4eeb45e5f0cf1e 157,161
+docs/adr/0001-chave-e-politica-do-cache-de-respostas.md
+  s_cbbfb3df083cad::t_a27a23f111a569 1-55
+docs/incidents/INC-01.md
+  s_cbbfb3df083cad::t_448a52d60bcd40 176,180
+docs/incidents/INC-03.md
+  s_cbbfb3df083cad::t_abf3fbe50fac2a 151,155
+docs/incidents/INC-06.md
+  s_cbbfb3df083cad::t_277e39c096981f 115,119
+docs/adr/0003-estrutura-do-prompt-para-o-cache-do-provider.md
+  s_cbbfb3df083cad::t_239f3d5049549f 1-56
+docs/adr/0005-politica-de-telemetria.md
+  s_cbbfb3df083cad::t_162dc3b2f18a33 1-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cb0592fa4e99525058c4caafb06c717ad4216d99",
+  "prompts": {},
+  "sessions": {
+    "s_cbbfb3df083cad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5d3ae949-df2b-489b-a3ed-7c537dee06be",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
