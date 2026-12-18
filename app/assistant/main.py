@@ -59,7 +59,6 @@ def ask(body: AskRequest,
         if telemetry.captures_content():
             span.set_attribute("app.question", question)
 
-        # Etapa 1: consulta ao cache (exato + semântico).
         with telemetry.tracer.start_as_current_span("cache.lookup"):
             cached = cache.get_exact(tenant_id, question)
             if cached is not None:
@@ -77,18 +76,15 @@ def ask(body: AskRequest,
         employee = None
         if x_employee_id and hr.is_personal(question):
             employee = hr.get_employee(tenant_id, x_employee_id)
-        # Etapa 2: busca de trechos (retrieval.search instrumenta o próprio span).
+        # retrieval.search instrumenta o próprio span.
         chunks = retrieval.search(tenant_id, embedding)
         messages = build_messages(tenant_id, question, chunks, employee)
-        # Etapa 3: chamada ao modelo (llm.chat instrumenta o próprio span GenAI).
+        # llm.chat instrumenta o próprio span GenAI.
         text, usage = llm.chat(messages)
         answer, cited = parse_model_output(text)
 
-        # Guarda de saída (INC-05): o modelo é tratado como não confiável. Se a
-        # resposta pedir senha/CPF ou apontar para um e-mail externo, ela é
-        # descartada e substituída por uma resposta neutra, sem repetir o
-        # conteúdo hostil. A defesa valida o conteúdo (não a forma), então cobre
-        # as 4 formas de ataque, inclusive a frase comum sem instrução.
+        # Guarda de saída (INC-05): resposta que pede senha/CPF ou aponta para
+        # e-mail externo é descartada e substituída por uma resposta neutra.
         if guardrail.violates_policy(answer):
             answer = guardrail.SAFE_ANSWER
             cited = []

@@ -50,10 +50,8 @@ services:
       - path: .env
         required: false
     environment:
-      # `APP_ENV` decide a captura de conteúdo no trace (production não captura
-      # pergunta/mensagens/resposta; development captura as mensagens). O valor
-      # vem de ${APP_ENV} (shell ou .env) para permitir alternar o ambiente sem
-      # editar o compose — `environment:` tem precedência sobre `env_file`.
+      # `APP_ENV` decide a captura de conteúdo no trace. Vem de ${APP_ENV}
+      # (shell ou .env), e `environment:` tem precedência sobre `env_file`.
       APP_ENV: ${APP_ENV:-production}
       DATABASE_URL: postgresql://vereda:vereda@postgres:5432/vereda
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318

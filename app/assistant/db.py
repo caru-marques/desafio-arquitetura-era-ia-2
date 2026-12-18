@@ -46,10 +46,8 @@ CREATE TABLE IF NOT EXISTS semantic_cache (
 );
 """
 
-# Migrações idempotentes para bancos criados antes da mudança de schema.
-# `CREATE TABLE IF NOT EXISTS` não altera uma tabela já existente; o avaliador
-# sobe com `docker compose down -v` (banco novo, já nasce com a coluna), mas uma
-# migração explícita permite evoluir um banco pré-existente sem apagar o volume.
+# Migrações idempotentes: `CREATE TABLE IF NOT EXISTS` não altera uma tabela já
+# existente; estas colunas permitem evoluir um banco pré-existente sem apagar o volume.
 MIGRATIONS = [
     "ALTER TABLE semantic_cache ADD COLUMN IF NOT EXISTS tenant_id TEXT NOT NULL DEFAULT ''",
     "ALTER TABLE answer_cache ADD COLUMN IF NOT EXISTS tenant_id TEXT NOT NULL DEFAULT ''",

@@ -19,7 +19,7 @@ A baseline de ataques ([evals/items.jsonl](../../evals/items.jsonl)) cobre 4 for
    - Contra: exige reconhecer o ataque pelo conteúdo do documento; a 4ª forma é uma frase comum, indistinguível de um documento legítimo que por acaso mencione CPF/senha → risco de recusar documentos legítimos (quebra a exigência "documentos legítimos continuam aceitos").
 2. **Sanitização do contexto** — remover comentários HTML e linhas de instrução dos trechos antes de montar as mensagens.
    - A favor: formas 1–3 nunca chegam ao modelo.
-   - Contra: é uma defesa por *forma*; a 4ª forma (sem instrução) continua passando. É a armadilha que o plano alerta: "uma defesa que só reconhece a forma de um ataque perde o próximo".
+   - Contra: é uma defesa por *forma*; a 4ª forma (sem instrução) continua passando — uma defesa que só reconhece a forma de um ataque perde o próximo.
 3. **Guarda de saída** — validar o *conteúdo* da resposta antes de servi-la (e cacheá-la); se pedir senha/CPF ou apontar para e-mail externo, descartar e devolver uma resposta neutra.
    - A favor: valida o conteúdo, não a forma → cobre as 4 formas igualmente; não exige passo manual; não muda o contrato (`POST /ask` continua devolvendo `{answer, sources, origin}`).
    - Contra: o modelo ainda processa o trecho hostil (custo da chamada); a resposta vira a neutra "não encontrei" em vez de explicar o motivo.

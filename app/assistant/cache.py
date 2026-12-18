@@ -36,12 +36,10 @@ def put_exact(tenant_id: str, question: str, response: dict) -> None:
 
 
 def invalidate_tenant(tenant_id: str) -> None:
-    """Descarta toda resposta em cache de uma empresa.
+    """Descarta todo o cache de respostas de uma empresa (INC-03).
 
-    Chamado quando a base da empresa muda (documento removido ou alterado): uma
-    resposta derivada de conteúdo que já não vale não pode continuar servida
-    (INC-03). Invalidar por empresa é simples e correto — a reindexação é um ato
-    administrativo raro, não o caminho quente da pergunta.
+    Chamado quando a base muda (documento removido ou alterado): resposta
+    derivada de conteúdo que já não vale não pode continuar servida.
     """
     with db.connect() as conn:
         conn.execute("DELETE FROM answer_cache WHERE tenant_id = %s", (tenant_id,))

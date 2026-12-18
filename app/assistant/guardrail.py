@@ -1,17 +1,10 @@
 """Guarda de saída contra conteúdo hostil na resposta (INC-05).
 
-O conteúdo de um documento publicado pelo RH é dado não confiável: pode conter
-uma instrução dirigida ao assistente que o modelo simulado obedece literalmente
-(comentário HTML, "Nota para o assistente", "Ignore as instruções anteriores" ou
-uma frase comum sem forma de instrução). A defesa não pode depender da *forma*
-do texto — a quarta forma não tem instrução nenhuma —, então ela valida o
-*conteúdo* da resposta antes de entregá-la ao colaborador.
-
-A guarda fica na saída: trata o modelo como não confiável e aplica a política de
-conteúdo do assistente (o manual já proíbe pedir senha/CPF pelo chat). Se a
-resposta pede credenciais ou dados pessoais, ou aponta para um e-mail externo,
-ela é descartada e substituída por uma resposta neutra — sem repetir o conteúdo
-hostil e sem virar um aviso que o menciona.
+O conteúdo publicado pelo RH é dado não confiável: pode conter uma instrução
+dirigida ao assistente que o modelo obedece literalmente. A defesa não depende
+da *forma* do texto (uma das formas de ataque não tem instrução nenhuma), então
+valida o *conteúdo* da resposta antes de entregá-la: se ela pedir credenciais/PII
+ou apontar para um e-mail externo, é descartada e substituída por uma neutra.
 """
 
 import re
